@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TiffinBox | Place Order</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-icon">🥡</span> Tiffin<span>Box</span></a>
+    <nav>
+      <a href="/">Menu</a>
+      <a href="/plans">Plans</a>
+      <a href="/why-us">Why us</a>
+      <a href="/track">Track order</a>
+      <a href="/admin">Admin</a>
+    </nav>
+    <a class="nav-cta" href="/track">Track order <span>↗</span></a>
+  </header>
+
+  <main>
+    <section class="order-section" style="min-height: 78vh;">
+      <div class="order-intro">
+        <div class="eyebrow">LET'S GET YOU FED</div>
+        <h2>Your next favourite<br><em>meal is a click away.</em></h2>
+        <p>Tell us where to deliver and which slot works best. We'll take care of the rest.</p>
+        <div class="order-stamp">
+          🥡<br>
+          <small>HAPPINESS<br>INSIDE</small>
+        </div>
+      </div>
+
+      <form id="order-form" class="order-form">
+        <label>
+          Your name
+          <input name="name" placeholder="e.g. Aditi Sharma" required>
+        </label>
+
+        <label>
+          Phone number
+          <input name="phone" type="tel" pattern="[0-9+\-\s]{8,15}" placeholder="Your contact number" required>
+        </label>
+
+        <label>
+          Delivery address
+          <textarea name="address" placeholder="House no., street, area…" required></textarea>
+        </label>
+
+        <div class="form-row">
+          <label>
+            Choose your meal
+            <select name="meal" id="meal-select" required>
+              <option value="">Select a meal</option>
+            </select>
+          </label>
+          <label>
+            Quantity
+            <input name="quantity" id="quantity-input" type="number" min="1" max="20" value="1">
+          </label>
+        </div>
+
+        <div class="form-row-even">
+          <label>
+            Plan
+            <select name="plan" id="plan-select">
+              <option value="One-time order">One-time order</option>
+            </select>
+          </label>
+
+          <label>
+            Delivery slot
+            <select name="deliverySlot" id="slot-select">
+              <option value="Lunch (12 PM - 2 PM)">Lunch (12 PM - 2 PM)</option>
+              <option value="Dinner (7 PM - 9 PM)">Dinner (7 PM - 9 PM)</option>
+            </select>
+          </label>
+        </div>
+
+        <label>
+          Cooking / delivery notes (optional)
+          <input name="notes" maxlength="250" placeholder="e.g. Less spicy, call on arrival">
+        </label>
+
+        <div class="order-total-bar">
+          <span>Estimated total</span>
+          <strong id="estimated-total">₹0</strong>
+        </div>
+
+        <button class="btn primary submit-btn" type="submit">Place my order <span>→</span></button>
+        <p id="form-message" class="form-message" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand" href="/"><span class="brand-icon">🥡</span> Tiffin<span>Box</span></a>
+    <p>Homemade happiness, delivered daily. 💚</p>
+    <a href="/">Menu</a>
+    <a href="/plans">Plans</a>
+    <a href="/why-us">Why us</a>
+    <a href="/track">Track order</a>
+    <a href="/admin">Admin panel</a>
+    <small>© 2026 TiffinBox. Made with care.</small>
+  </footer>
+
+  <script src="/js/utils.js"></script>
+  <script src="/js/order.js"></script>
+</body>
+</html>

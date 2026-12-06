@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TiffinBox | Admin Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="admin-body">
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-icon">🥡</span> Tiffin<span>Box</span></a>
+    <nav>
+      <a href="/">Menu</a>
+      <a href="/plans">Plans</a>
+      <a href="/why-us">Why us</a>
+      <a href="/track">Track order</a>
+      <a class="active" href="/admin">Admin</a>
+    </nav>
+    <div style="display: flex; gap: 10px; align-items: center;">
+      <button id="logout-btn" class="nav-cta hidden" type="button">Log out</button>
+      <a class="nav-cta" href="/order">Order now <span>↗</span></a>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <div class="eyebrow">MANAGEMENT PORTAL</div>
+    <h1>Kitchen <em>dashboard.</em></h1>
+    <p>Sign in to manage customer orders, update delivery statuses, and maintain the daily menu.</p>
+
+    <form id="login-form" class="login-card">
+      <label class="field-label">
+        Admin username
+        <input name="username" class="control-input" placeholder="admin" required>
+      </label>
+
+      <label class="field-label">
+        Password
+        <input name="password" type="password" class="control-input" placeholder="Enter password" required>
+      </label>
+
+      <button class="btn primary" type="submit">Sign in →</button>
+      <p id="login-message" class="form-message"></p>
+    </form>
+
+    <section id="dashboard-panel" class="hidden">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <small>Total Orders</small>
+          <strong id="stat-total">0</strong>
+        </div>
+        <div class="stat-card">
+          <small>Active Orders</small>
+          <strong id="stat-active">0</strong>
+        </div>
+        <div class="stat-card">
+          <small>Delivered</small>
+          <strong id="stat-delivered">0</strong>
+        </div>
+        <div class="stat-card">
+          <small>Total Revenue</small>
+          <strong id="stat-revenue">₹0</strong>
+        </div>
+      </div>
+
+      <div class="admin-tabs">
+        <button type="button" class="pill-btn active" data-tab="orders">Orders</button>
+        <button type="button" class="pill-btn" data-tab="menu">Menu Manager</button>
+      </div>
+
+      <div id="orders-tab">
+        <div class="admin-toolbar">
+          <input id="order-search" class="control-input" placeholder="Search ID, customer, phone…">
+          <select id="status-filter" class="control-input">
+            <option value="">All statuses</option>
+            <option value="Received">Received</option>
+            <option value="Preparing">Preparing</option>
+            <option value="Out for delivery">Out for delivery</option>
+            <option value="Delivered">Delivered</option>
+            <option value="Cancelled">Cancelled</option>
+          </select>
+          <button id="refresh-orders" class="btn primary" type="button">Refresh ↻</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Order</th>
+                <th>Customer</th>
+                <th>Meal / Plan</th>
+                <th>Slot &amp; Address</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="orders-body">
+              <tr><td colspan="7">Loading orders…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="menu-tab" class="hidden">
+        <form id="add-meal-form" class="add-meal-form">
+          <label class="field-label">
+            Dish name
+            <input name="name" class="control-input" placeholder="e.g. Rajma Chawal" required>
+          </label>
+          <label class="field-label">
+            Category
+            <select name="category" class="control-input">
+              <option value="Veg">Veg</option>
+              <option value="Healthy">Healthy</option>
+              <option value="Special">Special</option>
+            </select>
+          </label>
+          <label class="field-label">
+            Price (₹)
+            <input name="price" type="number" min="1" class="control-input" placeholder="140" required>
+          </label>
+          <label class="field-label">
+            Description
+            <input name="description" class="control-input" placeholder="Short dish summary" required>
+          </label>
+          <button class="btn primary" type="submit">Add meal +</button>
+        </form>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Meal</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Description</th>
+                <th>Availability</th>
+                <th>Remove</th>
+              </tr>
+            </thead>
+            <tbody id="menu-admin-body">
+              <tr><td colspan="6">Loading menu…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <p id="admin-message" class="form-message" style="margin-top: 14px;"></p>
+    </section>
+  </main>
+
+  <script src="/js/utils.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

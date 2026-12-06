@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "rewrites": [
+    { "source": "/", "destination": "/frontend/index.html" },
+    { "source": "/plans", "destination": "/frontend/plans.html" },
+    { "source": "/why-us", "destination": "/frontend/why-us.html" },
+    { "source": "/order", "destination": "/frontend/order.html" },
+    { "source": "/admin", "destination": "/frontend/admin.html" },
+    { "source": "/track", "destination": "/frontend/track.html" },
+    { "source": "/css/:path*", "destination": "/frontend/css/:path*" },
+    { "source": "/js/:path*", "destination": "/frontend/js/:path*" },
+    { "source": "/((?!api/|frontend/).*)", "destination": "/frontend/index.html" }
+  ]
+}

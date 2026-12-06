@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TiffinBox | Track Order</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-icon">🥡</span> Tiffin<span>Box</span></a>
+    <nav>
+      <a href="/">Menu</a>
+      <a href="/plans">Plans</a>
+      <a href="/why-us">Why us</a>
+      <a class="active" href="/track">Track order</a>
+      <a href="/admin">Admin</a>
+    </nav>
+    <a class="nav-cta" href="/order">Order now <span>↗</span></a>
+  </header>
+
+  <main class="track-main">
+    <div class="eyebrow">ORDER TRACKER</div>
+    <h1>Where is my <em>tiffin?</em></h1>
+    <p>Enter your Order ID or the phone number you used while placing the order.</p>
+
+    <section class="track-card">
+      <form id="track-form" class="track-form">
+        <label class="field-label">
+          Order ID
+          <input id="track-order-id" class="control-input" placeholder="e.g. TB123456789">
+        </label>
+
+        <label class="field-label">
+          Or Phone Number
+          <input id="track-phone" class="control-input" placeholder="e.g. 9876543210">
+        </label>
+
+        <button class="btn primary" type="submit">Track status →</button>
+      </form>
+      <p id="track-message" class="form-message" style="margin-top: 12px;"></p>
+    </section>
+
+    <section id="track-results" class="track-results"></section>
+  </main>
+
+  <footer>
+    <a class="brand" href="/"><span class="brand-icon">🥡</span> Tiffin<span>Box</span></a>
+    <p>Homemade happiness, delivered daily. 💚</p>
+    <a href="/">Menu</a>
+    <a href="/plans">Plans</a>
+    <a href="/why-us">Why us</a>
+    <a href="/order">Order</a>
+    <a href="/admin">Admin panel</a>
+    <small>© 2026 TiffinBox. Made with care.</small>
+  </footer>
+
+  <script src="/js/utils.js"></script>
+  <script src="/js/track.js"></script>
+</body>
+</html>
